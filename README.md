@@ -1,68 +1,183 @@
-# 🏫 Souss Massa Business School Website
+# Souss Massa Business School Website
 
-## 📋 Project Overview
+A dynamic website built with Django for the Souss Massa Business School. It presents the school, its programs, news, events, student life and alumni network, and includes a dashboard for managing content without editing the code.
 
-This project is a **dynamic website** built with **Django**, designed to showcase the **Souss Massa Business School**. The platform provides comprehensive information about the school, its academic programs, and its mission, targeting prospective students, faculty members, and partners.
+The user interface is in French.
 
-A key feature is the **admin dashboard** 🛠️, allowing authorized users to **add or update news, programs, and other website content easily without modifying the codebase**, ensuring smooth content management.
+## Table of Contents
 
----
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Getting Started](#getting-started)
+- [Configuration](#configuration)
+- [Project Structure](#project-structure)
+- [Main Routes](#main-routes)
+- [Data Model](#data-model)
+- [Known Limitations](#known-limitations)
+- [Future Improvements](#future-improvements)
 
-## ✨ Key Features
+## Features
 
-- 📄 **Informational Pages**  
-  Detailed content about the school’s history, vision, and offered academic programs.
+### Public website
 
-- 📰 **News and Events Section**  
-  Regularly updated announcements to keep users informed about the latest happenings.
+- **Home page** with news, programs and a contact form protected by a honeypot field
+- **Programs**, each with a presentation, objectives, prerequisites, professors and downloadable documents
+- **News and events**, with filtering by theme
+- **Alumni**, with key figures, testimonials, success stories, network and graduates
+- **School information**: the school, the faculty, the president's message, the team, facilities and regulations
+- **Student life**: clubs, student office (BDE), arts office (BDA), sports, student reviews and e-services
+- **Careers and partnerships**: recruiters, internships, local and international partners
 
-- 📱 **Responsive Design**  
-  Optimized user experience across desktops, tablets, and smartphones.
+### Content management
 
-- 🛠️ **Admin Dashboard**  
-  User-friendly backend interface enabling admins to manage news, programs, and media easily — no code changes required.
+- **Custom dashboard** at `/home`, available after login, linking to the management pages for each content type
+- **Create, view, update and delete pages** for news, events, programs, professors, objectives, prerequisites, team members and alumni content
+- **Search** in the management lists, matching the beginning of the title, name or description
+- **Image and document uploads**
+- **Django admin** at `/admin/`, which also covers clubs, BDA, BDE, partners and sports
+- **User registration, login and logout** based on Django authentication
 
-- 🖼️ **Media Integration**  
-  Supports images and documents to enrich the website’s content.
+## Technology Stack
 
-- 💻 **JavaScript Enhancements**  
-  Interactive elements and advanced features already integrated for smooth navigation and dynamic content.
+| Layer | Technology |
+| --- | --- |
+| Backend | Python, Django 5.1.4 |
+| Frontend | HTML, CSS, JavaScript, Bootstrap 4.5, jQuery |
+| Interface libraries | Font Awesome, AOS, Swiper (loaded from CDNs) |
+| Database | SQLite |
+| Image handling | Pillow |
+| Application server | Gunicorn |
 
-- 🔐 **User Authentication & Role-Based Access Control**  
-  Secure admin dashboard with user login and permission levels.
+## Getting Started
 
-- 🔎 **Search Functionality**  
-  Implemented search for programs, news, and datasets for better usability.
+### Prerequisites
 
----
+- Python 3.10 or later
+- Git
 
-## 🛠️ Technology Stack
+### Installation
 
-| Layer          | Technology                                      |
-|----------------|------------------------------------------------|
-| ⚙️ Backend      | Django (Python)                                |
-| 🎨 Frontend    | HTML, CSS, JavaScript               |
-| 💾 Database    | SQLite (default, easily configurable to others) |
-| 🔧 Version Control| Git                                            |
+1. Clone the repository:
 
----
+   ```bash
+   git clone https://github.com/khadija2027/Busniness_School_Website.git
+   cd Busniness_School_Website
+   ```
 
-## 🎯 Learning Outcomes
+2. Create and activate a virtual environment:
 
-This project highlights the power of Django for building content-rich websites with robust backend functionality. It provided a valuable opportunity to:
+   ```bash
+   python -m venv venv
+   ```
 
-- 🧑‍💻 Develop full-stack web development skills.
-- 🗂️ Manage dynamic content effectively via Django’s admin dashboard without touching the code.
-- 📈 Integrate and visualize multiple datasets to enhance informational value.
-- 🎨 Implement responsive, user-friendly web designs with interactive JavaScript components.
+   On Linux or macOS:
 
----
+   ```bash
+   source venv/bin/activate
+   ```
 
-## 🚀 Future Improvements
+   On Windows:
 
-- ☁️ Deploy the website on a cloud platform for better scalability and availability.
-- 🤝 Integrate third-party APIs for extended functionalities.
+   ```bash
+   venv\Scripts\activate
+   ```
 
----
+3. Install the dependencies:
 
+   ```bash
+   pip install -r requirements.txt
+   ```
 
+4. Apply the migrations:
+
+   ```bash
+   python manage.py migrate
+   ```
+
+5. Create an administrator account:
+
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+6. Start the development server:
+
+   ```bash
+   python manage.py runserver
+   ```
+
+The website is then available at `http://127.0.0.1:8000/`. The repository includes a SQLite database with sample content, so the pages are populated on first launch.
+
+## Configuration
+
+The project contains two settings files:
+
+| File | Role |
+| --- | --- |
+| `ecole/settings.py` | Active settings, used by `manage.py`, `wsgi.py` and `asgi.py` |
+| `school/settings.py` | Alternative settings with SMTP options; requires a `captcha` package that is not listed in `requirements.txt` |
+
+### Production
+
+Before deploying, load `SECRET_KEY` and all credentials from environment variables, set `DEBUG = False`, define `ALLOWED_HOSTS`, and configure how static and media files are served. A Gunicorn `Procfile` is provided in `school/`; platforms that expect it at the repository root require it to be moved there.
+
+## Project Structure
+
+```text
+Busniness_School_Website/
+├── ecole/
+│   └── settings.py        Active Django settings
+├── school/
+│   ├── settings.py        Alternative settings
+│   ├── urls.py            Root URL configuration
+│   ├── wsgi.py            WSGI entry point
+│   ├── asgi.py            ASGI entry point
+│   └── Procfile           Gunicorn start command
+├── playground/            Main application
+│   ├── migrations/        Database migrations
+│   ├── static/            Stylesheets, scripts and images
+│   ├── templates/         HTML templates
+│   ├── admin.py           Django admin registration
+│   ├── forms.py           Contact form
+│   ├── models.py          Data models
+│   ├── urls.py            Application routes
+│   └── views.py           Application views
+├── media/                 Uploaded images and documents
+├── staticfiles/           Output of collectstatic
+├── db.sqlite3             SQLite database with sample content
+├── manage.py              Django command-line utility
+└── requirements.txt       Python dependencies
+```
+
+## Main Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Home page |
+| `/News` | News, filterable by theme |
+| `/Events` | Events, filterable by theme |
+| `/formation/<id>/` | Program details |
+| `/alumni/` | Alumni page |
+| `/ecole/` | About the school |
+| `/clubs/` | Student clubs |
+| `/stages/` | Internships |
+| `/register/` | Account creation |
+| `/login/` | Login |
+| `/home` | Content management dashboard |
+| `/admin/` | Django admin |
+
+Routes are case-sensitive: `/News` is the public page, while `/news` is the management list. The same applies to `/Events` and `/events`. The full list is in `playground/urls.py`.
+
+## Data Model
+
+The main models are defined in `playground/models.py`:
+
+| Area | Models |
+| --- | --- |
+| Communication | `News`, `Event` |
+| Programs | `Formati`, `Objec`, `Prerequi`, `Prof` |
+| Alumni | `Alumni`, `Retour`, `Histoire`, `Reseau`, `Deplome` |
+| Organization | `Equipe`, `Partenaire` |
+| Student life | `Club`, `Clubs`, `BDA`, `BDE`, `Sport` |
+
+A program (`Formati`) has many-to-many relations with its objectives, prerequisites and professors. The `Alumni` record groups testimonials, stories, network members and graduates in the same way.
